@@ -1,0 +1,30 @@
+<mujoco model="actuated_leg_imu">
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom type="plane" size="2 2 0.1" rgba="0.85 0.85 0.85 1"/>
+
+    <body name="thigh" pos="0 0 1.2">
+      <joint name="hip_joint" type="hinge" axis="0 1 0" damping="0.5"/>
+      <geom type="capsule" fromto="0 0 0 0 0 -0.45" size="0.045" mass="4.0" rgba="0.2 0.4 0.8 1"/>
+
+      <body name="shin" pos="0 0 -0.45">
+        <joint name="knee_joint" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.45" size="0.035" mass="2.5" rgba="0.9 0.5 0.1 1"/>
+
+        <!-- Virtual IMU mounted mid-shin (shown as a small red dot) -->
+        <site name="shin_imu" pos="0.04 0 -0.22" size="0.015" rgba="1 0 0 1"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="hip_motor" joint="hip_joint" kp="80" kv="5" ctrlrange="-1.2 1.2"/>
+    <position name="knee_motor" joint="knee_joint" kp="40" kv="3" ctrlrange="0 2.0"/>
+  </actuator>
+
+  <sensor>
+    <accelerometer name="imu_accel" site="shin_imu"/>
+    <gyro name="imu_gyro" site="shin_imu"/>
+  </sensor>
+</mujoco>
