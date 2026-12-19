@@ -22,10 +22,15 @@ class MujocoLegBridge(Node):
     def publish_imu(self):
         accel = self.data.sensor('imu_accel').data
         gyro = self.data.sensor('imu_gyro').data
+        quat = self.data.sensor('imu_quat').data  # MuJoCo order: [w, x, y, z]
 
         msg = Imu()
         msg.header.stamp = self.get_clock().now().to_msg()
         msg.header.frame_id = 'shin_link'
+        msg.orientation.w = float(quat[0])
+        msg.orientation.x = float(quat[1])
+        msg.orientation.y = float(quat[2])
+        msg.orientation.z = float(quat[3])
         msg.linear_acceleration.x = float(accel[0])
         msg.linear_acceleration.y = float(accel[1])
         msg.linear_acceleration.z = float(accel[2])

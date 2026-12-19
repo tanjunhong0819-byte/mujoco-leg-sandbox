@@ -26,5 +26,6 @@
   <sensor>
     <accelerometer name="imu_accel" site="shin_imu"/>
     <gyro name="imu_gyro" site="shin_imu"/>
+    <framequat name="imu_quat" objtype="site" objname="shin_imu"/>
   </sensor>
 </mujoco>
